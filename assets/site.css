@@ -268,7 +268,7 @@ body::after{
    ================================================================= */
 @media (max-width:900px){
   .nav-links{display:none}
-  .menu-btn{display:inline-block}
+  .menu-btn{display:inline-flex;align-items:center;height:24px;line-height:1}
   .hero-content{flex-direction:column;align-items:flex-start}
   .hero-content .circle{display:none}
   .head{flex-direction:column;align-items:flex-start}
@@ -531,3 +531,6 @@ p,li{text-wrap:pretty}
   .gal button:hover img{transform:none}
   .gal button:hover::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 }
+.g-title{width:max-content;max-width:calc(100vw - 2 * var(--pad))}
+.lang{display:flex;align-items:center}
+.lang-btn{line-height:1;height:24px}
