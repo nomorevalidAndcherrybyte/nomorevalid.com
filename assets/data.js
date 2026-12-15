@@ -29,7 +29,7 @@ window.SITE = {
       developer: "cherrybyte", publisher: "nomorevalid",
       platforms: ["windows", "mac", "linux"],
       shots: ["assets/nuvereth-1.webp","assets/nuvereth-2.webp","assets/nuvereth-3.webp","assets/nuvereth-4.webp","assets/nuvereth-5.webp","assets/nuvereth-6.webp"],
-      wiki: "https://nomorevalidandcherrybyte.github.io/Nuvereth/",
+      wiki: "https://wiki.nomorevalid.com/Nuvereth/",
       sys: {
         windows: {
           min: { os: "Windows 10 version 21H1 or later, 64-bit", cpu: "Intel Core i3-8100 or AMD Ryzen 3 1200", ram: "8 GB", gpu: "Intel UHD Graphics 630 or equivalent", dx: "11", storage: "2 GB" },
