@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404: no more valid | nomorevalid</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0C0F13">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<style>
+@font-face{font-family:'Inter';font-weight:200;font-display:swap;src:url(/assets/fonts/inter-200.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(/assets/fonts/inter-400.woff2) format('woff2')}
+@font-face{font-family:'Martian Mono';font-weight:400;font-display:swap;src:url(/assets/fonts/martian-mono-400.woff2) format('woff2')}
+@font-face{font-family:'Martian Mono';font-weight:500;font-display:swap;src:url(/assets/fonts/martian-mono-500.woff2) format('woff2')}
+:root{--bg:#0C0F13;--text:#F4F5F7;--muted:#8D95A3;--dim:#5A616C;--ok:#5BE38B;--err:#FF8E86;--line:rgba(255,255,255,.09);--mono:'Martian Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--mono);font-weight:400;font-size:clamp(.8rem,1.15vw,1rem);line-height:1.9;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.018) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+a{color:inherit}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px clamp(20px,4vw,64px)}
+.wm{font-weight:500;letter-spacing:-.03em;text-decoration:none;display:inline-flex;align-items:center}
+.wm i,.caret{display:inline-block;width:.58em;height:1.1em;margin-left:.12em;vertical-align:-.2em;background:currentColor;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+.home{font-family:Inter,system-ui,sans-serif;font-size:.92rem;font-weight:400;color:#C9CED6;text-decoration:none;position:relative}
+.home::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.home:hover{color:var(--text)}.home:hover::after{transform:scaleX(1);transform-origin:left}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(20px,4vw,64px) 8vh;max-width:1100px;width:100%}
+.big{font-family:Inter,system-ui,sans-serif;font-weight:200;font-size:clamp(5rem,18vw,15rem);line-height:.85;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.18);margin-bottom:clamp(20px,4vh,44px);user-select:none}
+.term{min-height:14em}
+.l{white-space:pre-wrap;word-break:break-word}
+.p{color:var(--muted)}
+.e{color:var(--err)}
+.o{color:var(--ok)}
+.d{color:var(--dim)}
+.term a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25);transition:border-color .3s}
+.term a:hover{border-color:var(--text)}
+.in{display:flex;gap:.6em;align-items:baseline}
+.in input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--text);font:inherit;caret-color:transparent}
+.in label{position:relative;flex:1;display:flex}
+.in .caret{position:absolute;top:.35em;pointer-events:none}
+.hint{margin-top:2em;color:var(--dim);font-size:.85em}
+@media (prefers-reduced-motion:reduce){.wm i,.caret{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="wm" href="/">nomorevalid<i></i></a>
+  <a class="home" href="/">Back to home</a>
+</header>
+<main>
+  <div class="big" aria-hidden="true">404</div>
+  <div class="term" id="term" role="log" aria-live="polite"></div>
+  <form class="in" id="form" hidden autocomplete="off">
+    <span class="p">nomorevalid:~$</span>
+    <label><input id="cmd" aria-label="Type a command" spellcheck="false" autocapitalize="off"><span class="caret" id="caret"></span></label>
+  </form>
+  <p class="hint">Try <span style="color:var(--muted)">ls</span>, <span style="color:var(--muted)">cd nuvereth</span>, <span style="color:var(--muted)">help</span> or <span style="color:var(--muted)">home</span>.</p>
+</main>
+<script>
+(() => {
+  const ALIAS = { '/eula': '/EULA/', '/license': '/EULA/', '/privacy-policy': '/privacy/', '/gizlilik': '/privacy/', '/re_alloc': '/realloc/', '/chaqs44': '/chaqs-44/' };
+  const here = location.pathname.replace(/\/+$/, '');
+  const to = ALIAS[here.toLowerCase()] || (here !== here.toLowerCase() && ['/nuvereth', '/draggable', '/realloc', '/chaqs-44', '/chaqs', '/privacy'].includes(here.toLowerCase()) ? here.toLowerCase() + '/' : null);
+  if (to && to.replace(/\/$/, '') !== here) { location.replace(to + location.search + location.hash); return; }
+  const DIRS = ['nuvereth', 'draggable', 'realloc', 'chaqs-44', 'chaqs'];
+  const term = document.getElementById('term'), form = document.getElementById('form'), cmd = document.getElementById('cmd'), caret = document.getElementById('caret');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const path = decodeURIComponent(location.pathname).replace(/\/+$/, '') || '/';
+  const sleep = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+  const line = (htmlStr, cls = '') => { const d = document.createElement('div'); d.className = 'l ' + cls; d.innerHTML = htmlStr; term.appendChild(d); return d; };
+  const ls = () => DIRS.map(d => `<a href="/${d}/">${d}/</a>`).join('  ');
+  async function type(text, cls) {
+    const d = line('<span class="p">nomorevalid:~$</span> ', cls);
+    const span = document.createElement('span'); d.appendChild(span);
+    for (const ch of text) { span.textContent += ch; await sleep(38 + Math.random() * 40); }
+    await sleep(260);
+  }
+  const go = (url, label) => { line(`<span class="o">opening ${esc(label)}...</span>`); setTimeout(() => { location.href = url; }, reduce ? 0 : 500); };
+  function run(raw) {
+    const c = raw.trim(); if (!c) return;
+    line(`<span class="p">nomorevalid:~$</span> ${esc(c)}`);
+    const [a, b = ''] = c.split(/\s+/); const arg = b.replace(/\/+$/, '').replace(/^\/+/, '').toLowerCase();
+    if (a === 'ls' || a === 'dir') line(ls());
+    else if (a === 'help') line('<span class="d">ls</span>         list games\n<span class="d">cd &lt;game&gt;</span>  open a game page\n<span class="d">home</span>       back to the home page\n<span class="d">whoami</span>     who are we\n<span class="d">clear</span>      clear the screen\n<span class="d">cat eula</span>   license agreement\n<span class="d">cat privacy</span> privacy policy');
+    else if (a === 'clear') term.innerHTML = '';
+    else if (a === 'whoami') line('nomorevalid. Independent games, made with a filmmaker\'s eye.');
+    else if (a === 'home' || (a === 'cd' && (arg === '' || arg === '~' || arg === '..'))) go('/', 'home');
+    else if (a === 'cd' && DIRS.includes(arg)) go('/' + arg + '/', arg);
+    else if (a === 'cd') line(`<span class="e">cd: ${esc(b)}: no such file or directory</span>`);
+    else if (a === 'cat' && (arg === 'eula' || arg === 'eula.txt')) go('/EULA/', 'EULA');
+    else if (a === 'cat' && (arg === 'privacy' || arg === 'privacy.txt')) go('/privacy/', 'privacy policy');
+    else if (a === 'sudo') line('<span class="e">nice try.</span>');
+    else line(`<span class="e">${esc(a)}: command not found</span>. Type <span class="d">help</span>.`);
+    term.scrollIntoView({ block: 'end' });
+  }
+  const moveCaret = () => {
+    const m = document.createElement('span'); m.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font:inherit';
+    m.textContent = cmd.value.slice(0, cmd.selectionStart ?? cmd.value.length); document.body.appendChild(m);
+    caret.style.left = m.getBoundingClientRect().width + 'px'; m.remove();
+  };
+  ['input', 'keyup', 'click', 'focus'].forEach(ev => cmd.addEventListener(ev, moveCaret));
+  form.addEventListener('submit', e => { e.preventDefault(); run(cmd.value); cmd.value = ''; moveCaret(); });
+  document.addEventListener('keydown', e => { if (!form.hidden && document.activeElement !== cmd && e.key.length === 1 && !e.metaKey && !e.ctrlKey) cmd.focus(); });
+
+  (async () => {
+    await sleep(400);
+    await type('cd ' + path);
+    line(`<span class="e">cd: ${esc(path)}: no such file or directory</span>`);
+    line('404: this path is no more valid.');
+    await sleep(500);
+    await type('ls');
+    line(ls());
+    await sleep(200);
+    form.hidden = false; cmd.focus({ preventScroll: true }); moveCaret();
+  })();
+})();
+</script>
+</body>
+</html>
