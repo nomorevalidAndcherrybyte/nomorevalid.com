@@ -277,21 +277,26 @@
     /* community */
     const form = $('#notify'), msg = $('#notifyMsg');
     if (S.discord) { const d = $('#discordBtn'); d.href = S.discord; d.hidden = false; }
-    form.addEventListener('input', () => { msg.textContent = ''; msg.classList.remove('err'); });
+    form.addEventListener('input', () => { msg.textContent = ''; msg.classList.remove('err', 'ok'); });
     form.addEventListener('submit', async e => {
       e.preventDefault();
       const email = form.email.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = T('comm.invalid'); msg.classList.add('err'); form.email.focus(); return; }
-      const btn = $('button', form); btn.disabled = true;
+      const btn = $('button', form), label = btn.innerHTML;
+      btn.disabled = true; btn.textContent = T('comm.sending');
+      msg.textContent = ''; msg.classList.remove('err', 'ok');
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
       try {
         const r = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(S.newsletter.to)}`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          method: 'POST', signal: ctl.signal,
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({ email, language: LANG, _subject: 'Nuvereth launch list: new sign-up', _template: 'table', _captcha: 'false' })
         });
-        if (!r.ok) throw new Error(r.status);
-        msg.textContent = T('comm.ok'); msg.classList.remove('err'); form.reset();
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok || String(data.success) === 'false') { console.warn('notify:', r.status, data.message || ''); throw new Error(data.message || r.status); }
+        msg.textContent = T('comm.ok'); msg.classList.add('ok'); form.reset();
       } catch (err) { msg.textContent = T('comm.err'); msg.classList.add('err'); }
-      btn.disabled = false;
+      clearTimeout(timer); btn.disabled = false; btn.innerHTML = label;
     });
 
     /* hero wall */

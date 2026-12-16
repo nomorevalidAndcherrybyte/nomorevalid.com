@@ -534,3 +534,8 @@ p,li{text-wrap:pretty}
 .g-title{width:max-content;max-width:calc(100vw - 2 * var(--pad))}
 .lang{display:flex;align-items:center}
 .lang-btn{line-height:1;height:24px}
+
+.notify-msg{transition:color .3s}
+.notify-msg.ok{color:var(--text);font-size:1rem}
+.notify-msg.ok::before{content:"";display:inline-block;width:8px;height:8px;margin-right:10px;border-radius:50%;background:#5BE38B;box-shadow:0 0 14px #5BE38B;vertical-align:.1em}
+.notify .btn:disabled{opacity:.65;cursor:progress}
