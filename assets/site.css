@@ -548,8 +548,6 @@ p,li{text-wrap:pretty}
 
 /* motion toggle (footer) */
 .foot-row{align-items:center}
-.motion-tg{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--muted);transition:color .3s}
-.motion-tg:hover{color:var(--text)}
 @media (max-width:760px){.foot-row{align-items:flex-start}}
 
 /* toast */
@@ -567,3 +565,11 @@ html.pad *{cursor:none}
 .pad-hints .k{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:var(--text);color:var(--bg);font:600 .7rem/1 var(--sans)}
 .pad-hints .k.w{border-radius:6px;font-size:.62rem}
 .pad-hints .k+.k{margin-left:-3px}
+
+/* reduce-motion switch (nav) */
+.motion-btn{display:inline-grid;place-items:center;width:30px;height:30px;margin:-3px -14px -3px -4px;border-radius:50%;color:#C9CED6;transition:color .3s,background-color .3s}
+.motion-btn svg{width:19px;height:19px;overflow:visible}
+.motion-btn:hover{color:var(--text);background:rgba(255,255,255,.06)}
+.motion-btn[aria-pressed="true"]{color:var(--text)}
+.motion-btn .slash{stroke-width:1.7}
+@media (max-width:900px){.nav-right{gap:22px}}

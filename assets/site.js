@@ -7,7 +7,7 @@
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const MOTION = (() => { try { return localStorage.getItem('nmv-motion'); } catch (e) { return null; } })();
-  const reduce = MOTION === 'reduce' || (MOTION !== 'full' && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  let reduce = MOTION === 'reduce' || (MOTION !== 'full' && matchMedia('(prefers-reduced-motion: reduce)').matches);
   document.documentElement.classList.toggle('rm', MOTION === 'reduce');
   document.documentElement.classList.toggle('rm-off', MOTION === 'full');
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -138,15 +138,6 @@
   $('#fFollow').innerHTML = S.socials.map(l => `<li><a class="fa" href="${esc(l.url)}" target="_blank" rel="noopener">${icon(l.icon)}<span class="n">${esc(l.label)}</span>${ARROW_UR}</a></li>`).join('');
   $$('.foot ul li').forEach((li, k) => li.style.setProperty('--i', k % 6));
   $('#year').textContent = new Date().getFullYear();
-  const mt = $('#motionTg');
-  if (mt) {
-    mt.setAttribute('aria-pressed', reduce);
-    mt.innerHTML = `<span class="ul">${esc(T('foot.motion'))}: ${esc(reduce ? T('foot.on') : T('foot.off'))}</span>`;
-    mt.addEventListener('click', () => {
-      try { localStorage.setItem('nmv-motion', reduce ? 'full' : 'reduce'); } catch (e) {}
-      swrite('nmv-scroll', String(scrollY)); location.reload();
-    });
-  }
   let toastEl = null, toastT = 0;
   const toast = msg => {
     if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'toast'; toastEl.setAttribute('role', 'status'); toastEl.setAttribute('aria-live', 'polite'); body.appendChild(toastEl); }
@@ -156,6 +147,25 @@
   /* hooks the page sections fill in, used by keyboard and gamepad controls */
   const PAD = {};
 
+  /* reduce-motion switch in the nav (candle; struck through while motion is reduced) */
+  const motionBtn = $('#motionBtn');
+  const paintMotion = () => {
+    if (!motionBtn) return;
+    motionBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-2.6 3.6-4.2 5.6-4.2 8.6a4.2 4.2 0 008.4 0C16.2 8.6 14.6 6.6 12 3z"/><path d="M10 21h4M12 16v5"/>${reduce ? '<path class="slash" d="M4 4l16 16"/>' : ''}</svg>`;
+    motionBtn.setAttribute('aria-pressed', reduce);
+    motionBtn.setAttribute('aria-label', T('foot.motion'));
+    motionBtn.title = `${T('foot.motion')}: ${reduce ? T('foot.on') : T('foot.off')}`;
+  };
+  paintMotion();
+  if (motionBtn) motionBtn.addEventListener('click', () => {
+    reduce = !reduce;
+    store('nmv-motion', reduce ? 'reduce' : 'full');
+    html.classList.toggle('rm', reduce); html.classList.toggle('rm-off', !reduce);
+    paintMotion();
+    toast(T(reduce ? 'motion.reduced' : 'motion.full'));
+    dispatchEvent(new Event('nmv-motion'));
+  });
+
   /* ---------- reveal on view ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -5% 0px' });
   const watch = () => $$('.reveal-watch, .head .h2, .rv, #aboutTitle, .foot, .comm-in .h2, .feat, .gal, .gp-h').forEach(el => { if (!el.classList.contains('in')) io.observe(el); });
@@ -163,8 +173,8 @@
   /* ---------- smooth wheel + jumps ---------- */
   let sT = scrollY, sC = scrollY, smooth = false, sK = .1, jumping = false;
   const maxS = () => document.documentElement.scrollHeight - innerHeight;
-  if (fine && !reduce) addEventListener('wheel', e => {
-    if (e.ctrlKey || body.classList.contains('lock') || e.target.closest('.tm, .lb, .lang-list')) return;
+  if (fine) addEventListener('wheel', e => {
+    if (reduce || e.ctrlKey || body.classList.contains('lock') || e.target.closest('.tm, .lb, .lang-list')) return;
     e.preventDefault();
     if (!smooth) sT = sC = scrollY;
     sT = clamp(sT + e.deltaY * (e.deltaMode === 1 ? 40 : 1), 0, maxS());
@@ -212,7 +222,7 @@
     if (onFatal) onFatal();
     return null;
   }
-  const canBgVideo = fine && innerWidth > 900 && !reduce && !(navigator.connection && navigator.connection.saveData);
+  const canBgVideo = () => fine && innerWidth > 900 && !reduce && !(navigator.connection && navigator.connection.saveData);
 
   /* ---------- trailer player ---------- */
   const tm = $('#tm'), tmV = $('#tmVideo');
@@ -386,7 +396,7 @@
     }
     function scheduleBg(i) {
       stopBg();
-      if (!canBgVideo || !G[i].trailer || tmOpen || !stageVisible) return;
+      if (!canBgVideo() || !G[i].trailer || tmOpen || !stageVisible) return;
       vidTimer = setTimeout(async () => {
         if (isHls(G[i].trailer)) { try { await loadHls(); } catch (e) { return; } }
         if (active !== i || tmOpen || !stageVisible) return;
@@ -420,6 +430,7 @@
       scheduleBg(i);
     }
     onTrailerClose = () => scheduleBg(active);
+    addEventListener('nmv-motion', () => { if (reduce) { stopBg(); if (show) show.stop(); } else { if (show) show.start(); scheduleBg(active); } });
 
     /* keyboard: arrows / J K / Page keys move through the reel, 1-5 jump to a game */
     addEventListener('keydown', e => {
@@ -544,7 +555,7 @@
     const stopBg = () => { clearTimeout(vidTimer); if (bgVid) { bgVid.pause(); $('#gpMedia').classList.remove('vid'); } if (bgHls) { bgHls.destroy(); bgHls = null; } if (bgVid) { bgVid.removeAttribute('src'); bgVid.load(); bgVid = null; } };
     const startBg = () => {
       stopBg();
-      if (!canBgVideo || !g.trailer) return;
+      if (!canBgVideo() || !g.trailer) return;
       vidTimer = setTimeout(async () => {
         if (isHls(g.trailer)) { try { await loadHls(); } catch (e) { return; } }
         if (tmOpen) return;
@@ -554,6 +565,7 @@
     };
     startBg();
     onTrailerClose = startBg;
+    addEventListener('nmv-motion', () => { if (reduce) { stopBg(); heroShow.stop(); } else { heroShow.start(); startBg(); } });
     if (g.trailer) $('#gpPlay').addEventListener('click', e => { const r = e.currentTarget.getBoundingClientRect(); openTrailer(g, r.left + r.width / 2, r.top + r.height / 2, stopBg); });
     requestAnimationFrame(() => requestAnimationFrame(() => $('.gp-hero').classList.add('in')));
 
