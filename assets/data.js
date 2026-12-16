@@ -6,7 +6,9 @@
 window.SITE = {
   contactEmail: "mert@nomorevalid.com",                          // shown big in "Say hello"
   emails: ["mert@nomorevalid.com", "yekbun@nomorevalid.com"],    // shown in the footer
-  newsletter: { to: "mert@nomorevalid.com" },                    // "Notify me" sign-ups are emailed here (via formsubmit.co)
+  // "Notify me" sign-ups. provider "formsubmit" emails each sign-up to `to`.
+  // To keep a real list instead, make a Buttondown account, set provider to "buttondown" and buttondown to your username.
+  newsletter: { provider: "formsubmit", to: "mert@nomorevalid.com", buttondown: "" },
   discord: "",                                                   // paste your Discord invite link here, the button appears automatically
   socials: [
     { label: "Instagram", icon: "instagram", url: "https://www.instagram.com/nomorevalid" },

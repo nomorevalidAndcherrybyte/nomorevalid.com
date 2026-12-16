@@ -22,7 +22,7 @@
 <link rel="preload" href="../assets/fonts/inter-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://shared.akamai.steamstatic.com">
 <link rel="stylesheet" href="../assets/site.css">
-<script>try{if(sessionStorage.getItem('nmv-veil')==='1')document.documentElement.classList.add('veiled')}catch(e){}</script>
+<script>try{var h=document.documentElement,m=localStorage.getItem('nmv-motion');if(sessionStorage.getItem('nmv-veil')==='1')h.classList.add('veiled');if(m==='reduce')h.classList.add('rm');else if(m==='full')h.classList.add('rm-off')}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "CHAQS 44", "url": "https://nomorevalid.com/chaqs-44/", "description": "It doesn't hand you a script. It hands you a system. CHAQS 44 is a fully equipped, living operating system: a terminal built on real-world logic, a cyber forensics suite and a desktop you can bend to your will.", "genre": "System simulation", "image": "https://nomorevalid.com/assets/og/chaqs-44.jpg", "gamePlatform": ["Windows"], "publisher": {"@type": "Organization", "name": "nomorevalid"}, "sameAs": "https://store.steampowered.com/app/4113220/", "datePublished": "2026-03-06"}</script>
 </head>
 <body data-page="game" data-slug="chaqs-44" data-base="../">
@@ -104,7 +104,7 @@
     <div><h3 data-i18n="foot.studio">Studio</h3><ul id="fStudio"></ul></div>
     <div><h3 data-i18n="foot.follow">Follow</h3><ul class="follow" id="fFollow"></ul></div>
   </div>
-  <div class="foot-row label"><span>© <span id="year"></span> nomorevalid</span><a href="#top"><span class="ul" data-i18n="foot.top">Back to top</span></a></div>
+  <div class="foot-row label"><span>© <span id="year"></span> nomorevalid</span><button class="motion-tg" id="motionTg" type="button"></button><a href="#top"><span class="ul" data-i18n="foot.top">Back to top</span></a></div>
 </footer>
 
 <div class="tm" id="tm" role="dialog" aria-modal="true" aria-labelledby="tmTitle" aria-hidden="true">

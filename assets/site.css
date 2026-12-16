@@ -283,11 +283,16 @@ body::after{
 }
 
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
-  .loader{display:none}
-  .ln>span,.rv,.hf,.g-item .meta,.g-item .g-tag,.g-item .g-actions{opacity:1;transform:none!important}
-  .wall{opacity:1}
+  html:not(.rm-off) *,html:not(.rm-off) *::before,html:not(.rm-off) *::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  html:not(.rm-off) .loader{display:none}
+  html:not(.rm-off) .ln>span,html:not(.rm-off) .rv,html:not(.rm-off) .hf,html:not(.rm-off) .g-item .meta,html:not(.rm-off) .g-item .g-tag,html:not(.rm-off) .g-item .g-actions{opacity:1;transform:none!important}
+  html:not(.rm-off) .wall{opacity:1}
 }
+html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+html.rm .loader{display:none}
+html.rm .ln>span,html.rm .rv,html.rm .hf,html.rm .g-item .meta,html.rm .g-item .g-tag,html.rm .g-item .g-actions{opacity:1;transform:none!important}
+html.rm .wall{opacity:1}
+
 
 /* =================================================================
    SHARED ADDITIONS: page veil, language switch, community
@@ -420,8 +425,9 @@ html:lang(ja) .hero h1,html:lang(zh) .hero h1{line-height:1.2}
   .lb-prev,.lb-next{top:auto;bottom:20px;transform:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .feat li,.gal button{opacity:1!important;transform:none!important}
+  html:not(.rm-off) .feat li,html:not(.rm-off) .gal button{opacity:1!important;transform:none!important}
 }
+html.rm .feat li,html.rm .gal button{opacity:1!important;transform:none!important}
 
 /* =================================================================
    LEGAL PAGES
@@ -539,3 +545,25 @@ p,li{text-wrap:pretty}
 .notify-msg.ok{color:var(--text);font-size:1rem}
 .notify-msg.ok::before{content:"";display:inline-block;width:8px;height:8px;margin-right:10px;border-radius:50%;background:#5BE38B;box-shadow:0 0 14px #5BE38B;vertical-align:.1em}
 .notify .btn:disabled{opacity:.65;cursor:progress}
+
+/* motion toggle (footer) */
+.foot-row{align-items:center}
+.motion-tg{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--muted);transition:color .3s}
+.motion-tg:hover{color:var(--text)}
+@media (max-width:760px){.foot-row{align-items:flex-start}}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:28px;z-index:400;transform:translate(-50%,16px);padding:12px 20px;border-radius:999px;background:rgba(18,22,28,.96);border:1px solid var(--line);color:var(--text);font-size:.92rem;opacity:0;pointer-events:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:opacity .35s,transform .5s var(--out)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* gamepad */
+html.pad :focus{outline:2px solid var(--accent,#F4F5F7);outline-offset:5px;border-radius:999px}
+html.pad .g-item :focus,html.pad .btn:focus{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent,#fff) 22%,transparent)}
+html.pad a:not(.btn):focus,html.pad .toc a:focus,html.pad .gal button:focus,html.pad .pk-shots a:focus,html.pad .pk-cover:focus,html.pad .gp-next:focus{border-radius:6px}
+html.pad *{cursor:none}
+.pad-hints{position:fixed;left:50%;bottom:22px;z-index:390;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;max-width:calc(100vw - 32px);padding:10px 18px;border-radius:999px;background:rgba(12,15,19,.88);border:1px solid var(--line);color:#C9CED6;font-size:.8rem;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transform:translate(-50%,14px);pointer-events:none;transition:opacity .35s,transform .5s var(--out)}
+.pad-hints.on{opacity:1;transform:translate(-50%,0)}
+.pad-hints .ph{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.pad-hints .k{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:var(--text);color:var(--bg);font:600 .7rem/1 var(--sans)}
+.pad-hints .k.w{border-radius:6px;font-size:.62rem}
+.pad-hints .k+.k{margin-left:-3px}
