@@ -22,7 +22,7 @@
 <link rel="preload" href="assets/fonts/inter-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://shared.akamai.steamstatic.com">
 <link rel="stylesheet" href="assets/site.css">
-<script>try{var h=document.documentElement,m=localStorage.getItem('nmv-motion');if(sessionStorage.getItem('nmv-veil')==='1')h.classList.add('veiled');if(m==='reduce')h.classList.add('rm');else if(m==='full')h.classList.add('rm-off')}catch(e){}</script>
+<script>try{if(sessionStorage.getItem('nmv-veil')==='1')document.documentElement.classList.add('veiled')}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "nomorevalid", "url": "https://nomorevalid.com/", "logo": "https://nomorevalid.com/icon-512.png", "email": "mert@nomorevalid.com", "sameAs": ["https://www.instagram.com/nomorevalid", "https://x.com/nomorevalid", "https://www.linkedin.com/in/nomorevalid", "https://www.facebook.com/mertsenel44", "https://store.steampowered.com/search/?developer=nomorevalid"]}</script>
 </head>
 <body class="lock" data-page="home">
@@ -41,7 +41,6 @@
       <li><a data-nav="about" href="#about" data-i18n="nav.about">About</a></li>
       <li><a data-nav="contact" href="#contact" data-i18n="nav.contact">Contact</a></li>
     </ul>
-    <button class="motion-btn" id="motionBtn" type="button" aria-pressed="false"></button>
     <div class="lang" id="lang"></div>
     <button class="menu-btn ul" type="button" aria-expanded="false" aria-controls="mnav" data-i18n="nav.menu">Menu</button>
   </div>

@@ -6,10 +6,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
-  const MOTION = (() => { try { return localStorage.getItem('nmv-motion'); } catch (e) { return null; } })();
-  let reduce = MOTION === 'reduce' || (MOTION !== 'full' && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  document.documentElement.classList.toggle('rm', MOTION === 'reduce');
-  document.documentElement.classList.toggle('rm-off', MOTION === 'full');
+  let reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const html = document.documentElement, body = document.body;
   const S = window.SITE, D = window.I18N, G = S.games, N = G.length;
@@ -147,24 +144,6 @@
   /* hooks the page sections fill in, used by keyboard and gamepad controls */
   const PAD = {};
 
-  /* reduce-motion switch in the nav (candle; struck through while motion is reduced) */
-  const motionBtn = $('#motionBtn');
-  const paintMotion = () => {
-    if (!motionBtn) return;
-    motionBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-2.6 3.6-4.2 5.6-4.2 8.6a4.2 4.2 0 008.4 0C16.2 8.6 14.6 6.6 12 3z"/><path d="M10 21h4M12 16v5"/>${reduce ? '<path class="slash" d="M4 4l16 16"/>' : ''}</svg>`;
-    motionBtn.setAttribute('aria-pressed', reduce);
-    motionBtn.setAttribute('aria-label', T('foot.motion'));
-    motionBtn.title = `${T('foot.motion')}: ${reduce ? T('foot.on') : T('foot.off')}`;
-  };
-  paintMotion();
-  if (motionBtn) motionBtn.addEventListener('click', () => {
-    reduce = !reduce;
-    store('nmv-motion', reduce ? 'reduce' : 'full');
-    html.classList.toggle('rm', reduce); html.classList.toggle('rm-off', !reduce);
-    paintMotion();
-    toast(T(reduce ? 'motion.reduced' : 'motion.full'));
-    dispatchEvent(new Event('nmv-motion'));
-  });
 
   /* ---------- reveal on view ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -5% 0px' });
@@ -430,7 +409,6 @@
       scheduleBg(i);
     }
     onTrailerClose = () => scheduleBg(active);
-    addEventListener('nmv-motion', () => { if (reduce) { stopBg(); if (show) show.stop(); } else { if (show) show.start(); scheduleBg(active); } });
 
     /* keyboard: arrows / J K / Page keys move through the reel, 1-5 jump to a game */
     addEventListener('keydown', e => {
@@ -565,7 +543,6 @@
     };
     startBg();
     onTrailerClose = startBg;
-    addEventListener('nmv-motion', () => { if (reduce) { stopBg(); heroShow.stop(); } else { heroShow.start(); startBg(); } });
     if (g.trailer) $('#gpPlay').addEventListener('click', e => { const r = e.currentTarget.getBoundingClientRect(); openTrailer(g, r.left + r.width / 2, r.top + r.height / 2, stopBg); });
     requestAnimationFrame(() => requestAnimationFrame(() => $('.gp-hero').classList.add('in')));
 
